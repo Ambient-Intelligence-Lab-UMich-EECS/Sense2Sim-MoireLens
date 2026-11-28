@@ -1,13 +1,13 @@
 {
   "from": {
-    "file": "/tmp/sw-site-Jd0Xu0/page/index.html",
-    "bytes": 26208567,
-    "sha256": "0ca1f1cc2829a608788d1a75f99eaff06c8a28970853a4f16b3897d72dc74a89"
+    "file": "/tmp/sw-site-eiAUQB/page/index.html",
+    "bytes": 26213911,
+    "sha256": "762f0f8a82b7238e9a44302567ca091a8b3432e3ce4810a5d90c12860f093e7e"
   },
   "page": {
     "path": "index.html",
-    "bytes": 1631601,
-    "sha256": "8f35d946bfce6defc9001f2e166c0db7c4215b16e31115b74c219aa69596230f"
+    "bytes": 1636945,
+    "sha256": "91db8b8ba07034597c7eb53fa40e10ad701f7070e6bb329e7b81bec23f053b7a"
   },
   "library": "/nfs/turbo/coe-kesuniot1/senseweaver/library/current",
   "kb": "/nfs/turbo/coe-kesuniot1/senseweaver/staging/2026-11-18-a61/kit85/kb/kb.json",
@@ -245,8 +245,8 @@
       "path": "world/moir-lens-field.glb.js",
       "type": "text/javascript",
       "kind": "world",
-      "bytes": 886379,
-      "sha256": "567c2d6a589626670fc593b2d3bac6837023543e318b7914a88821491f6612af"
+      "bytes": 884971,
+      "sha256": "d69c409774dcc62c79ec769447aa7d9c1367212118e4022340093560595f3773"
     },
     {
       "path": "world/moir-lens-line.glb.js",
