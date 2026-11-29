@@ -1656,8 +1656,8 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
     <p class="why reveal" data-step="4"><span class="ours" title="Our words, not the paper’s">Imagine a camera that shows a gas leak the moment it starts: over a factory line, or on a robot that drives up to the display.</span></p>
   </div>
   <div class="panel shown helped" data-panel="map" data-only="3" style="left:1200px;top:600px;width:600px;height:380px"><div class="pt">what the camera shows<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> The camera's view turned into a map of the air: bright where the plume bends light, dark where the air is still.</p><p><b>How to read it</b> Bright colours mark the moving plume above the pan; the still air stays dark.</p></div></div>
-  <div class="panel helped" data-panel="robot" data-clip="robot" data-clipspec="{&quot;setup&quot;:{&quot;at&quot;:1,&quot;labels&quot;:[{&quot;n&quot;:&quot;①&quot;,&quot;text&quot;:&quot;the display: the background&quot;,&quot;at&quot;:[0.62,0.06],&quot;to&quot;:[0.78,0.22]}]},&quot;labels&quot;:[{&quot;n&quot;:&quot;①&quot;,&quot;text&quot;:&quot;the display&quot;,&quot;at&quot;:[0.62,0.06],&quot;to&quot;:[0.78,0.22]}]}" data-show="5" style="left:780px;top:140px;width:1020px;height:600px"><div class="pt">the authors' demo &middot; a robot finds the display<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-below" role="tooltip"><p><b>It shows</b> The authors' own demo: a robot with a camera searches for the display, drives to it and stops where the Moiré forms.</p><p><b>How to read it</b> Top left says what the robot does; the inset at the lower right is the robot camera's own view.</p></div></div>
-  <div class="capsule" data-phases='["Click: the camera, the display, the idea, a place, the demo","A camera faces a display","The display carries a grid too faint to notice beyond 1.8 m","A hot plume bends the light: the camera&#39;s map shows it","Where it helps: a factory line, from the Sensing World","The authors&#39; demo: a robot finds the display · click to play"]'></div>
+  <div class="panel helped" data-panel="robot" data-clip="printed" data-show="5" style="left:780px;top:140px;width:1020px;height:600px"><div class="pt">the authors' demo &middot; a gas leak on a wall, seen at once<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-below" role="tooltip"><p><b>It shows</b> The authors' own demo: a wallpaper printed with the faint grid hangs on a wall; a person releases compressed air in front of it, and the camera's map beside shows the jet the eye cannot see.</p><p><b>How to read it</b> Left: the wall and the person; right: the camera's map, bright where the gas moves.</p></div></div>
+  <div class="capsule" data-phases='["Click: the camera, the display, the idea, a place, the demo","A camera faces a display","The display carries a grid too faint to notice beyond 1.8 m","A hot plume bends the light: the camera&#39;s map shows it","Where it helps: a factory line, from the Sensing World","The authors&#39; demo: a gas leak on a wall, seen at once · click to play"]'></div>
   <div class="imagine" data-only="4" data-scene="0">
     <div class="w3d"><img class="wstill" alt="" decoding="async"><div class="wlabels"></div><div class="wstat"><i></i><span></span></div><div class="wcue3">drag to turn the space</div></div>
     <a class="imgo" href="#exp-world">Factory · Production line &middot; Sensing World &#8250;</a>
@@ -1969,7 +1969,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
       <li data-step="2" data-at="panel:sens"><button type="button" class="n" aria-label="Back to step 2">2</button><span><span class="ours" title="Our words, not the paper’s">One large cell puts strong edges across the leak</span></span></li>
       <li data-step="3" data-at="panel:map"><button type="button" class="n" aria-label="Back to step 3">3</button><span><span class="ours" title="Our words, not the paper’s">Candle plume: m = 6, frame difference</span> <span class="pq pcite" data-src="§4.3.2" data-pq="MoiréLens employs two complementary visualization strategies: background subtraction for quasi-static phenomena and inter-frame differencing for dynamic flows"></span></span></li>
       <li data-step="4" data-at="panel:sens"><button type="button" class="n" aria-label="Back to step 4">4</button><span><span class="ours" title="Our words, not the paper’s">Small cells cover the whole plume</span></span></li>
-      <li data-step="5" class="turn" data-at="ctl:source"><button type="button" class="n" aria-label="Back to step 5">5</button><span><b class="yt">Your turn</b> <span class="ours" title="Our words, not the paper’s">Pick a flow, m, a filter, or drag it</span></span></li>
+      <li data-step="5" class="turn" data-at="ctl:source"><button type="button" class="n" aria-label="Back to step 5">5</button><span><b class="yt">Your turn</b> <span class="ours" title="Our words, not the paper’s">Pick a flow, m, a filter</span></span></li>
     </ol>
     <div class="controls reveal" data-step="5">
       <button type="button" class="switch" data-ctl="adaptive" aria-pressed="true"><i></i>Adaptive choice</button>
@@ -5981,7 +5981,7 @@ function pgMoireWindow(from) {
 const PAGES = {
   // the real-world use: 1 a camera faces a wall with a display; 2 the display's faint grid; 3 the pan's plume bends
   // the light and the camera's map shows it (the map window, step 3 only); 4 a place from the Sensing World (the
-  // template's); 5 the authors' clip: the robot finds the display
+  // template's); 5 the authors' clip: a gas leak on a printed wall, seen at once (the owner, 2026-11-28: the robot alone did not say the use)
   inuse: {
     update(S, ctx) {
       const step = ctx.step === 4 && !document.querySelector("#inuse .imagine") ? 3 : ctx.step;
@@ -7638,9 +7638,7 @@ PAGES.s3 = {
     const P = simFrame(st, ctx.dt);
     rig(S, { s: CAM_Z - P[2], source: c.source });
     S.labels.push(labPlume(P[2], `${SOURCE_NAMES[c.source]} · m = ${c.m}`), labCam("camera"), labGrid("display: the fine grid"));
-    // (its own words: the flow's distance is draggable here too, and a cue taken on an earlier page is not said again
-    // under the same words; the owner's think-aloud, 2026-11-28, s3.5: "the flow distance can be dragged but nothing says so")
-    plumeCue(S, st, P[2], "drag the flow");
+    plumeCue(S, st, P[2]);
     if (ctx.step === 1 || ctx.step === 3) S.links.push({ p: plumePt(P[2]), to: "map", col: "interf", x: 0.2 });
     if (ctx.step === 2 || ctx.step === 4) S.links.push({ p: plumePt(P[2]), to: "sens", x: 0.2 });
   },
@@ -10031,7 +10029,7 @@ document.addEventListener("pointerdown", (e) => { for (const d of document.query
 // page's status line (.capsule) or the bar, the readouts' block, then the controls', take what room is left and scroll.
 // Run as a page shows, as More controls or “Show all controls” open, and whenever the column's size changes.
 // the part of the column the pointer rests on (fitColumn leaves it whole): set after a short rest, so a part that grows
-// under the pointer does not hand the focus back and forth
+// under the pointer does not pass the focus back and forth
 let fitFocus = null;
 { let ft = 0; const PART = ".ros, .turns, .text > .controls, .morectl[open] > .controls";
   const set = (e) => { clearTimeout(ft); ft = setTimeout(() => { if (fitFocus === e) return; fitFocus = e; try { fitColumn(slides[cur]); } catch (x) {} }, 250); };
@@ -13003,7 +13001,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-MoireLens","kit":"6.0.0-alpha.85","title":"MoiréLens: Bringing Schlieren Imaging into Real-World Environments Using Moiré Patterns","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MoireLens/","build":"20261128T225008","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-MoireLens","kit":"6.0.0-alpha.87","title":"MoiréLens: Bringing Schlieren Imaging into Real-World Environments Using Moiré Patterns","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MoireLens/","build":"20261129T010002","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
