@@ -1233,9 +1233,10 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 #preader .prh button { flex: none; height: 40px; min-width: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); font: 600 16px/1 var(--font); cursor: pointer; }
 #preader .prh button:is(:hover, :focus-visible) { border-color: var(--accent); outline: none; }
 #preader .prx { font-size: 24px; padding: 0; }
-#preader .prb { --pw: 880px; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
-#preader .pp { position: relative; flex: none; width: var(--pw); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
+#preader .prb { --paper-zoom: 1; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
+#preader .pp { position: relative; flex: none; width: 880px; zoom: var(--paper-zoom); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
 #preader .pp img { display: block; width: 100%; height: 100%; }
+#preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #preader .phl { position: absolute; border-radius: 3px; background: rgb(255 203 5 / 42%); box-shadow: 0 0 0 3px rgb(255 203 5 / 42%); mix-blend-mode: multiply; pointer-events: none; animation: phl 1.6s ease-out 1; }
 @keyframes phl { 0%, 30% { background: rgb(255 170 0 / 85%); box-shadow: 0 0 0 7px rgb(255 170 0 / 60%); } }
 /* a sentence the paper's pages hold: a click opens the paper at it */
@@ -1251,7 +1252,8 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 .unipaper .pg[hidden] { display: none; }
 .unipaper.real { padding: 0; background: #fff; }
 .unipaper.real > :not(.pg) { display: none; }
-@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .phl { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#preader .phl { animation: none; } }
 
 /* ---------- a first visit's guide (js/tour.js): a card with two or three steps, a ring round what each speaks of ---------- */
 #tour { position: absolute; left: 630px; top: 860px; z-index: 62; width: 660px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; padding: 18px 20px 18px 24px; border-radius: 16px; border: 1.5px solid var(--accent); background: var(--panel); box-shadow: 0 18px 50px rgb(0 0 0 / 35%); animation: tourin .3s cubic-bezier(.22, 1, .36, 1); }
@@ -2478,7 +2480,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
 <button type="button" id="pchip" aria-label="Open the paper" hidden><canvas aria-hidden="true"></canvas><span>Open the paper</span></button>
 <div id="pveil" hidden></div>
 <div id="preader" role="dialog" aria-label="The paper" hidden>
-  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
+  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="pr3" aria-label="3× zoom" aria-pressed="false">3×</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
   <div class="prb" tabindex="0"></div>
 </div>
 <!-- a first visit's guide (js/tour.js), and the button that shows it again on a page that offers it -->
@@ -6390,7 +6392,7 @@ const PAPER_MEDIA = {
 };
 // The paper's pages and where each of the page's sentences stands in them (tools/paper.mjs; do not edit; the
 // paper's own material: never in git). Read by template/js/paper.js.
-const PAPER_PAGES = {"n":14,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"a practical schlieren imaging system that works in realworld environments by capturing moiré interference with a lowcost embedded camera":{"p":0,"r":[[0.0879,0.4135,0.395,0.0106],[0.0879,0.4274,0.395,0.0106],[0.0879,0.4412,0.0718,0.0106]]},"heat plumes and gas leaks are invisible to human eyes and commodity cameras":{"p":0,"r":[[0.1449,0.3305,0.3356,0.0106],[0.0879,0.3443,0.2454,0.0106]]},"temperature and gas sensors provide only point measurements responding slowly":{"p":0,"r":[[0.5998,0.5116,0.3147,0.0106],[0.5195,0.5254,0.1824,0.0106]]},"optical schlieren systems rely on expensive mirrors lenses and knifeedge filters":{"p":0,"r":[[0.6207,0.7468,0.293,0.0106],[0.5195,0.7606,0.3425,0.0106]]},"bos requires dense highcontrast visually intrusive backgrounds":{"p":0,"r":[[0.5195,0.8437,0.3942,0.0106],[0.5195,0.8575,0.2178,0.0106]]},"backgroundoriented schlieren bos mitigates these hardware constraints by replacing optical assemblies with patterned backgrounds":{"p":0,"r":[[0.719,0.7883,0.1931,0.0106],[0.5191,0.8022,0.393,0.0106],[0.5195,0.816,0.241,0.0106]]},"existing bos approaches have to use highend slr cameras with high contrast blackandwhite backgrounds":{"p":3,"r":[[0.0879,0.7606,0.3926,0.0106],[0.0879,0.7745,0.2608,0.0106]]},"these constraints hinder both optical schlieren and bos from being deployed in uncontrolled environments":{"p":1,"r":[[0.1649,0.2764,0.3156,0.0106],[0.0879,0.2902,0.3643,0.0106]]},"schlieren imaging is an optical technique that visualizes invisible phenomena by detecting minute airdensity variations":{"p":0,"r":[[0.7297,0.5531,0.1824,0.0106],[0.5195,0.5669,0.3926,0.0106],[0.5195,0.5808,0.1832,0.0106]]},"airflow disturbances between the background and camera create refractiveindex variations that bend light rays":{"p":1,"r":[[0.224,0.4286,0.2565,0.0106],[0.0879,0.4424,0.3926,0.0106],[0.0879,0.4562,0.0925,0.0106]]},"small geometric displacements yield large measurable phase shifts in the fringes":{"p":2,"r":[[0.2535,0.3179,0.227,0.0106],[0.0879,0.3317,0.2664,0.0106]]},"a bayer cfa typically rggb where each pixel captures only one color component":{"p":6,"r":[[0.0879,0.6361,0.3926,0.0106],[0.0879,0.65,0.1048,0.0106]]},"we employ a periodic highfrequency grid as the background":{"p":3,"r":[[0.3506,0.8298,0.1298,0.0106],[0.0879,0.8437,0.2421,0.0106]]},"its interaction with the cfa of standard cmos sensors inherently generates moiré patterns in recorded images":{"p":3,"r":[[0.1181,0.8575,0.3624,0.0106],[0.0879,0.8713,0.3296,0.0106]]},"moirélens converts subtle refractiveindex variations into measurable moiré phase shifts":{"p":0,"r":[[0.3305,0.455,0.1524,0.0106],[0.0879,0.4689,0.3926,0.0106]]},"variations in air density or temperature induce refractiveindex disturbances which distort the background pattern captured by cameras":{"p":2,"r":[[0.8853,0.8298,0.0293,0.0106],[0.5195,0.8437,0.395,0.0106],[0.5195,0.8575,0.3948,0.0106]]},"even small camera pose deviations can introduce misalignment between camera and background significantly altering the resulting moiré patterns":{"p":4,"r":[[0.1553,0.6181,0.3277,0.0106],[0.0879,0.632,0.3926,0.0106],[0.0879,0.6458,0.1733,0.0106]]},"each type of rotation produces a distinct moiré pattern deformation":{"p":4,"r":[[0.2854,0.6876,0.195,0.0106],[0.0879,0.7014,0.2087,0.0106]]},"directly overlaying strong highfrequency patterns into everyday wallpapers would be visually distracting in daily spaces":{"p":1,"r":[[0.2252,0.8298,0.2556,0.0106],[0.0879,0.8437,0.3926,0.0106],[0.0879,0.8575,0.0748,0.0106]]},"moirélens must isolate the moiré patterns from the wallpaper texture and color to prevent interference during processing":{"p":6,"r":[[0.2834,0.5116,0.1971,0.0106],[0.0879,0.5254,0.395,0.0106],[0.0879,0.5393,0.143,0.0106]]},"the sensitivity of moirébased schlieren visualization is inherently spatially nonuniform":{"p":7,"r":[[0.4041,0.471,0.0788,0.0106],[0.0879,0.4849,0.3926,0.0106],[0.0879,0.4987,0.0718,0.0106]]},"the center where color gradients are minimal responds weakly to refractiveindex changes":{"p":7,"r":[[0.3067,0.4987,0.1763,0.0106],[0.0879,0.5125,0.3942,0.0106]]},"automoiré prewarps the fringe background so that the camera perceives an undistorted moiré grid":{"p":1,"r":[[0.152,0.6776,0.331,0.0106],[0.0879,0.6915,0.3926,0.0106],[0.0879,0.7053,0.3405,0.0106]]},"automoiré thus performs a fibonacci search":{"p":5,"r":[[0.3833,0.8109,0.0972,0.0106],[0.0879,0.8247,0.1612,0.0106]]},"even with cameratobackground misalignments up to 10 along different axes automoiré maintains geometrically stable moiré patterns":{"p":4,"r":[[0.8485,0.7836,0.0636,0.0106],[0.5195,0.7977,0.3926,0.0106],[0.5195,0.8116,0.3809,0.0106]]},"we exploit the insight that moirébased schlieren imaging is less sensitive to background contrast":{"p":1,"r":[[0.2483,0.8713,0.2322,0.0106],[0.0879,0.8852,0.3385,0.0106]]},"a monochrome camera with a standard isp pipeline can automatically separate moiré patterns from the wallpaper through color differentiation":{"p":6,"r":[[0.133,0.8576,0.3489,0.0106],[0.0879,0.8714,0.3926,0.0106],[0.0879,0.8852,0.0838,0.0106]]},"larger m values are used for global plumes whereas smaller m values are used for regional airflows":{"p":7,"r":[[0.8018,0.4162,0.1103,0.0106],[0.5195,0.43,0.3926,0.0106],[0.5195,0.4439,0.3778,0.0106]]},"moirélens employs two complementary visualization strategies background subtraction for quasistatic phenomena and interframe differencing for dynamic flows":{"p":7,"r":[[0.6955,0.4882,0.219,0.0106],[0.5195,0.502,0.3926,0.0106],[0.5195,0.5159,0.3926,0.0106],[0.5195,0.5297,0.108,0.0106]]},"as shown in fig 5 each type of rotation produces a distinct moiré pattern deformation":{"p":4,"r":[[0.1668,0.6876,0.3137,0.0106],[0.0879,0.7014,0.2087,0.0106]]},"larger moiré cells m are preferable for regional airflow visualization":{"p":10,"r":[[0.1274,0.1934,0.3531,0.0106],[0.0879,0.2072,0.0795,0.0106]]},"moirélens employs two complementary visualization strategies background subtraction for quasistatic phenomena e g continuous gas leaks and interframe differencing for dynamic flows":{"p":7,"r":[[0.6955,0.4882,0.219,0.0106],[0.5195,0.502,0.3926,0.0106],[0.5195,0.5159,0.3926,0.0106],[0.5195,0.5297,0.108,0.0106]]},"despite the visual overlay moirélens delivers schlieren visualizations comparable to using a pure moiré stimulus":{"p":10,"r":[[0.3291,0.3317,0.153,0.0106],[0.0879,0.3456,0.3926,0.0106],[0.0879,0.3594,0.1193,0.0106]]},"compared to the baseline bos moirélens extends the effective sensing range s by 3 from 30 cm to 100 cm for 2 a candleplume scenario":{"p":9,"r":[[0.8074,0.816,0.1047,0.0106],[0.5195,0.8298,0.3915,0.0106],[0.5195,0.8437,0.3664,0.0106]]},"for longrange setups highresolution cameras however are more susceptible to minor vibrations e g footsteps":{"p":10,"r":[[0.3909,0.4562,0.0896,0.0106],[0.0879,0.4701,0.3926,0.0106],[0.0879,0.4839,0.1913,0.0106]]},"as discussed in 3 2 moirélens is insensitive to the variations in d but more sensitive to s":{"p":8,"r":[[0.6003,0.4562,0.3118,0.0106],[0.5192,0.4701,0.2241,0.0106]]},"whereas the moirébased approach remains effective even at c 0 4 since phase modulation of the grid is preserved regardless of c":{"p":4,"r":[[0.0874,0.1103,0.3783,0.0106],[0.0879,0.1241,0.3948,0.0106]]},"moirélens remains robust under reduced temporal resolution":{"p":11,"r":[[0.5464,0.484,0.3673,0.0106]]},"the camera is manually positioned along the central axis of the background":{"p":8,"r":[[0.8242,0.7745,0.0879,0.0106],[0.5195,0.7883,0.3926,0.0106],[0.5195,0.8022,0.2571,0.0106]]},"when m 6 sensitivity concentrates near cell edges resulting in more fragmented patterns and a reduced effective range":{"p":10,"r":[[0.0872,0.1657,0.3933,0.0106],[0.0879,0.1795,0.3445,0.0106]]},"increasing s reduces bos spatial details b with signals fading by s 30 cm":{"p":3,"r":[[0.5397,0.7606,0.3724,0.0106],[0.5195,0.7745,0.083,0.0106]]},"bos visualization deteriorates sharply as c decreases from 1 0 to 0 8":{"p":3,"r":[[0.8861,0.8713,0.026,0.0106],[0.5192,0.8852,0.3945,0.0106]]}}};
+const PAPER_PAGES = {"pdf":"paper/paper.pdf","n":14,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"a practical schlieren imaging system that works in realworld environments by capturing moiré interference with a lowcost embedded camera":{"p":0,"r":[[0.0879,0.4135,0.395,0.0106],[0.0879,0.4274,0.395,0.0106],[0.0879,0.4412,0.0718,0.0106]]},"heat plumes and gas leaks are invisible to human eyes and commodity cameras":{"p":0,"r":[[0.1449,0.3305,0.3356,0.0106],[0.0879,0.3443,0.2454,0.0106]]},"temperature and gas sensors provide only point measurements responding slowly":{"p":0,"r":[[0.5998,0.5116,0.3147,0.0106],[0.5195,0.5254,0.1824,0.0106]]},"optical schlieren systems rely on expensive mirrors lenses and knifeedge filters":{"p":0,"r":[[0.6207,0.7468,0.293,0.0106],[0.5195,0.7606,0.3425,0.0106]]},"bos requires dense highcontrast visually intrusive backgrounds":{"p":0,"r":[[0.5195,0.8437,0.3942,0.0106],[0.5195,0.8575,0.2178,0.0106]]},"backgroundoriented schlieren bos mitigates these hardware constraints by replacing optical assemblies with patterned backgrounds":{"p":0,"r":[[0.719,0.7883,0.1931,0.0106],[0.5191,0.8022,0.393,0.0106],[0.5195,0.816,0.241,0.0106]]},"existing bos approaches have to use highend slr cameras with high contrast blackandwhite backgrounds":{"p":3,"r":[[0.0879,0.7606,0.3926,0.0106],[0.0879,0.7745,0.2608,0.0106]]},"these constraints hinder both optical schlieren and bos from being deployed in uncontrolled environments":{"p":1,"r":[[0.1649,0.2764,0.3156,0.0106],[0.0879,0.2902,0.3643,0.0106]]},"schlieren imaging is an optical technique that visualizes invisible phenomena by detecting minute airdensity variations":{"p":0,"r":[[0.7297,0.5531,0.1824,0.0106],[0.5195,0.5669,0.3926,0.0106],[0.5195,0.5808,0.1832,0.0106]]},"airflow disturbances between the background and camera create refractiveindex variations that bend light rays":{"p":1,"r":[[0.224,0.4286,0.2565,0.0106],[0.0879,0.4424,0.3926,0.0106],[0.0879,0.4562,0.0925,0.0106]]},"small geometric displacements yield large measurable phase shifts in the fringes":{"p":2,"r":[[0.2535,0.3179,0.227,0.0106],[0.0879,0.3317,0.2664,0.0106]]},"a bayer cfa typically rggb where each pixel captures only one color component":{"p":6,"r":[[0.0879,0.6361,0.3926,0.0106],[0.0879,0.65,0.1048,0.0106]]},"we employ a periodic highfrequency grid as the background":{"p":3,"r":[[0.3506,0.8298,0.1298,0.0106],[0.0879,0.8437,0.2421,0.0106]]},"its interaction with the cfa of standard cmos sensors inherently generates moiré patterns in recorded images":{"p":3,"r":[[0.1181,0.8575,0.3624,0.0106],[0.0879,0.8713,0.3296,0.0106]]},"moirélens converts subtle refractiveindex variations into measurable moiré phase shifts":{"p":0,"r":[[0.3305,0.455,0.1524,0.0106],[0.0879,0.4689,0.3926,0.0106]]},"variations in air density or temperature induce refractiveindex disturbances which distort the background pattern captured by cameras":{"p":2,"r":[[0.8853,0.8298,0.0293,0.0106],[0.5195,0.8437,0.395,0.0106],[0.5195,0.8575,0.3948,0.0106]]},"even small camera pose deviations can introduce misalignment between camera and background significantly altering the resulting moiré patterns":{"p":4,"r":[[0.1553,0.6181,0.3277,0.0106],[0.0879,0.632,0.3926,0.0106],[0.0879,0.6458,0.1733,0.0106]]},"each type of rotation produces a distinct moiré pattern deformation":{"p":4,"r":[[0.2854,0.6876,0.195,0.0106],[0.0879,0.7014,0.2087,0.0106]]},"directly overlaying strong highfrequency patterns into everyday wallpapers would be visually distracting in daily spaces":{"p":1,"r":[[0.2252,0.8298,0.2556,0.0106],[0.0879,0.8437,0.3926,0.0106],[0.0879,0.8575,0.0748,0.0106]]},"moirélens must isolate the moiré patterns from the wallpaper texture and color to prevent interference during processing":{"p":6,"r":[[0.2834,0.5116,0.1971,0.0106],[0.0879,0.5254,0.395,0.0106],[0.0879,0.5393,0.143,0.0106]]},"the sensitivity of moirébased schlieren visualization is inherently spatially nonuniform":{"p":7,"r":[[0.4041,0.471,0.0788,0.0106],[0.0879,0.4849,0.3926,0.0106],[0.0879,0.4987,0.0718,0.0106]]},"the center where color gradients are minimal responds weakly to refractiveindex changes":{"p":7,"r":[[0.3067,0.4987,0.1763,0.0106],[0.0879,0.5125,0.3942,0.0106]]},"automoiré prewarps the fringe background so that the camera perceives an undistorted moiré grid":{"p":1,"r":[[0.152,0.6776,0.331,0.0106],[0.0879,0.6915,0.3926,0.0106],[0.0879,0.7053,0.3405,0.0106]]},"automoiré thus performs a fibonacci search":{"p":5,"r":[[0.3833,0.8109,0.0972,0.0106],[0.0879,0.8247,0.1612,0.0106]]},"even with cameratobackground misalignments up to 10 along different axes automoiré maintains geometrically stable moiré patterns":{"p":4,"r":[[0.8485,0.7836,0.0636,0.0106],[0.5195,0.7977,0.3926,0.0106],[0.5195,0.8116,0.3809,0.0106]]},"we exploit the insight that moirébased schlieren imaging is less sensitive to background contrast":{"p":1,"r":[[0.2483,0.8713,0.2322,0.0106],[0.0879,0.8852,0.3385,0.0106]]},"a monochrome camera with a standard isp pipeline can automatically separate moiré patterns from the wallpaper through color differentiation":{"p":6,"r":[[0.133,0.8576,0.3489,0.0106],[0.0879,0.8714,0.3926,0.0106],[0.0879,0.8852,0.0838,0.0106]]},"larger m values are used for global plumes whereas smaller m values are used for regional airflows":{"p":7,"r":[[0.8018,0.4162,0.1103,0.0106],[0.5195,0.43,0.3926,0.0106],[0.5195,0.4439,0.3778,0.0106]]},"moirélens employs two complementary visualization strategies background subtraction for quasistatic phenomena and interframe differencing for dynamic flows":{"p":7,"r":[[0.6955,0.4882,0.219,0.0106],[0.5195,0.502,0.3926,0.0106],[0.5195,0.5159,0.3926,0.0106],[0.5195,0.5297,0.108,0.0106]]},"as shown in fig 5 each type of rotation produces a distinct moiré pattern deformation":{"p":4,"r":[[0.1668,0.6876,0.3137,0.0106],[0.0879,0.7014,0.2087,0.0106]]},"larger moiré cells m are preferable for regional airflow visualization":{"p":10,"r":[[0.1274,0.1934,0.3531,0.0106],[0.0879,0.2072,0.0795,0.0106]]},"moirélens employs two complementary visualization strategies background subtraction for quasistatic phenomena e g continuous gas leaks and interframe differencing for dynamic flows":{"p":7,"r":[[0.6955,0.4882,0.219,0.0106],[0.5195,0.502,0.3926,0.0106],[0.5195,0.5159,0.3926,0.0106],[0.5195,0.5297,0.108,0.0106]]},"despite the visual overlay moirélens delivers schlieren visualizations comparable to using a pure moiré stimulus":{"p":10,"r":[[0.3291,0.3317,0.153,0.0106],[0.0879,0.3456,0.3926,0.0106],[0.0879,0.3594,0.1193,0.0106]]},"compared to the baseline bos moirélens extends the effective sensing range s by 3 from 30 cm to 100 cm for 2 a candleplume scenario":{"p":9,"r":[[0.8074,0.816,0.1047,0.0106],[0.5195,0.8298,0.3915,0.0106],[0.5195,0.8437,0.3664,0.0106]]},"for longrange setups highresolution cameras however are more susceptible to minor vibrations e g footsteps":{"p":10,"r":[[0.3909,0.4562,0.0896,0.0106],[0.0879,0.4701,0.3926,0.0106],[0.0879,0.4839,0.1913,0.0106]]},"as discussed in 3 2 moirélens is insensitive to the variations in d but more sensitive to s":{"p":8,"r":[[0.6003,0.4562,0.3118,0.0106],[0.5192,0.4701,0.2241,0.0106]]},"whereas the moirébased approach remains effective even at c 0 4 since phase modulation of the grid is preserved regardless of c":{"p":4,"r":[[0.0874,0.1103,0.3783,0.0106],[0.0879,0.1241,0.3948,0.0106]]},"moirélens remains robust under reduced temporal resolution":{"p":11,"r":[[0.5464,0.484,0.3673,0.0106]]},"the camera is manually positioned along the central axis of the background":{"p":8,"r":[[0.8242,0.7745,0.0879,0.0106],[0.5195,0.7883,0.3926,0.0106],[0.5195,0.8022,0.2571,0.0106]]},"when m 6 sensitivity concentrates near cell edges resulting in more fragmented patterns and a reduced effective range":{"p":10,"r":[[0.0872,0.1657,0.3933,0.0106],[0.0879,0.1795,0.3445,0.0106]]},"increasing s reduces bos spatial details b with signals fading by s 30 cm":{"p":3,"r":[[0.5397,0.7606,0.3724,0.0106],[0.5195,0.7745,0.083,0.0106]]},"bos visualization deteriorates sharply as c decreases from 1 0 to 0 8":{"p":3,"r":[[0.8861,0.8713,0.026,0.0106],[0.5192,0.8852,0.3945,0.0106]]}}};
 PAPER_PAGES.pages = ["paper/p01.jpg","paper/p02.jpg","paper/p03.jpg","paper/p04.jpg","paper/p05.jpg","paper/p06.jpg","paper/p07.jpg","paper/p08.jpg","paper/p09.jpg","paper/p10.jpg","paper/p11.jpg","paper/p12.jpg","paper/p13.jpg","paper/p14.jpg"];
 // ================================================================ the windows a model names
 // A page's window (panel[name]) is a function that draws it, or one of the
@@ -9551,7 +9553,56 @@ const PCHIP = { x: 1822, y: 26, w: 60, h: 78 }; // the chip's place on the stage
 const pchip = document.getElementById("pchip"), preader = document.getElementById("preader"), pveil = document.getElementById("pveil");
 const prb = preader.querySelector(".prb"), prz = preader.querySelector(".prz");
 const P_FIT = 880, P_READ = 1560; // a page's width in the reader: the whole page, or wide enough to read a column
-let ptitle = null, pOpen = false, pZoom = false, pDivs = null;
+const pr3 = preader.querySelector(".pr3");
+let ptitle = null, pOpen = false, pZoom = 1, pDivs = null;
+const PDF_JS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+let pDocument;
+const pVisible = new Set(), pRenders = new Map();
+
+function paperDocument() {
+  if (!pDocument) pDocument = import(PDF_JS + "pdf.min.mjs").then(pdfjs => {
+    pdfjs.GlobalWorkerOptions.workerSrc = PDF_JS + "pdf.worker.min.mjs";
+    return pdfjs.getDocument(new URL(PAPER.pdf, document.baseURI).href).promise;
+  });
+  return pDocument;
+}
+
+function paperRelease(d) {
+  pRenders.get(d)?.task?.cancel();
+  pRenders.delete(d);
+  d.querySelector("canvas")?.remove();
+}
+
+// Keep a bitmap only for pages in view. A completed draw replaces the preview
+// (or the previous zoom) only if the reader still wants that page and scale.
+async function paperDraw(d) {
+  if (!pOpen) return;
+  const width = Math.ceil(Math.max(d.clientWidth * pZoom, d.getBoundingClientRect().width) * devicePixelRatio);
+  if (pRenders.get(d)?.width === width) return;
+  pRenders.get(d)?.task?.cancel();
+  const job = { width };
+  pRenders.set(d, job);
+  try {
+    const doc = await paperDocument();
+    if (pRenders.get(d) !== job) return;
+    const page = await doc.getPage(Number(d.dataset.page));
+    if (pRenders.get(d) !== job) return;
+    const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.ceil(viewport.height);
+    canvas.setAttribute("aria-hidden", "true");
+    job.task = page.render({ canvasContext: canvas.getContext("2d"), viewport });
+    await job.task.promise;
+    if (pRenders.get(d) !== job) return;
+    d.querySelector("canvas")?.remove();
+    d.querySelector("img").after(canvas);
+  } catch (error) {
+    if (pRenders.get(d) !== job) return;
+    paperRelease(d);
+    console.warn("Using the paper preview:", error.message);
+  }
+}
 // a sentence's words as tools/lib/quote.mjs reads them (tools/paper.mjs, keyOf): the key it is found under
 const pKey = (s) => (s.normalize("NFKC").replace(/­/g, "").replace(/(?<=\p{L})[-‐‑](?=\p{L})/gu, "").replace(/\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]/g, " ").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).join(" ");
 const pMoves = () => !reduce && !(navigator.webdriver && !(window.__sw || {}).fly);
@@ -9559,13 +9610,37 @@ const P_EASE = "cubic-bezier(.22, 1, .36, 1)";
 
 function paperBuild() {
   if (pDivs) return;
+  const observer = PAPER.pdf && typeof IntersectionObserver !== "undefined" && new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && pOpen) { pVisible.add(target); paperDraw(target); }
+      else { pVisible.delete(target); paperRelease(target); }
+    }
+  }, { root: prb });
   pDivs = PAPER.pages.map((src, i) => {
     const d = document.createElement("div"), im = document.createElement("img"), [w, h] = (PAPER.sizes && PAPER.sizes[i]) || [PAPER.w, PAPER.h];
     d.className = "pp"; d.style.aspectRatio = `${w} / ${h}`; im.alt = `The paper, page ${i + 1}`; im.loading = "lazy"; im.decoding = "async"; im.src = src;
-    d.appendChild(im); prb.appendChild(d); return d;
+    d.dataset.page = i + 1;
+    d.appendChild(im); prb.appendChild(d);
+    if (observer) observer.observe(d);
+    return d;
   });
 }
-function paperZoom(z) { pZoom = z; prb.style.setProperty("--pw", (z ? P_READ : P_FIT) + "px"); prz.textContent = z ? "Whole page" : "Zoom in"; prz.setAttribute("aria-pressed", String(z)); }
+function paperZoom(z) {
+  pZoom = z;
+  prb.style.setProperty("--paper-zoom", z);
+  prz.textContent = z === 1 ? "Zoom in" : "Whole page";
+  prz.setAttribute("aria-pressed", String(z !== 1));
+  pr3.setAttribute("aria-pressed", String(z === 3));
+  for (const d of pVisible) paperDraw(d);
+}
+
+// Page and reader rectangles share the deck transform. Scroll distances are in
+// the reader's own CSS pixels even when the whole stage is scaled to the window.
+function paperAim(d, x, y, anchor = 0.5) {
+  const page = d.getBoundingClientRect(), view = prb.getBoundingClientRect(), scale = view.width / prb.offsetWidth;
+  prb.scrollLeft += (page.left + page.width * x - view.left) / scale - prb.clientWidth / 2;
+  prb.scrollTop += (page.top + page.height * y - view.top) / scale - prb.clientHeight * anchor;
+}
 // the reader's box as it starts from, or ends at, the chip
 const paperFromChip = () => `translate(${PCHIP.x - preader.offsetLeft}px, ${PCHIP.y - preader.offsetTop}px) scale(${PCHIP.w / preader.offsetWidth}, ${PCHIP.h / preader.offsetHeight})`;
 // open the paper: at a sentence's passage (its key, and the source the page gives it), or at its first page
@@ -9574,25 +9649,23 @@ function paperOpen(key, src) {
   paperBuild();
   const at = key ? PAPER.quotes[key] : null;
   for (const x of prb.querySelectorAll(".phl")) x.remove();
-  paperZoom(!!at);
   preader.querySelector(".prs").textContent = at ? `${src ? src + " · " : ""}page ${at.p + 1} of ${PAPER.n}` : `${PAPER.n} pages`;
   const was = pOpen; pOpen = true;
   preader.hidden = false; pveil.hidden = false; pchip.classList.add("gone");
-  let first = null;
+  paperZoom(at ? P_READ / P_FIT : 1);
   if (at) for (const [p, rs] of [[at.p, at.r], ...Object.entries(at.more || {})]) for (const r of rs) {
     const m = document.createElement("i"); m.className = "phl";
     m.style.cssText = `left:${(r[0] * 100).toFixed(2)}%;top:${(r[1] * 100).toFixed(2)}%;width:${(r[2] * 100).toFixed(2)}%;height:${(r[3] * 100).toFixed(2)}%`;
-    pDivs[+p].appendChild(m); if (!first) first = m;
+    pDivs[+p].appendChild(m);
   }
   if (at) {
     // the passage in the reader's middle: its lines on its first page
     const d = pDivs[at.p], x0 = Math.min(...at.r.map((r) => r[0])), x1 = Math.max(...at.r.map((r) => r[0] + r[2])), y0 = Math.min(...at.r.map((r) => r[1])), y1 = Math.max(...at.r.map((r) => r[1] + r[3]));
-    prb.scrollLeft = d.offsetLeft + ((x0 + x1) / 2) * d.offsetWidth - prb.clientWidth / 2;
     // (a figure's caption stands under it, a table's or an algorithm's title over it: the caption low or high in the
     // reader, so that what it names is in view with it; the user, 2026-11-15 20:40Z: a figure's reference opens the
     // paper at the figure, as a sentence's does at the sentence)
     const cap = /^fig/i.test(src || "") ? 0.86 : /^(table|alg)/i.test(src || "") ? 0.14 : 0.5;
-    prb.scrollTop = d.offsetTop + ((y0 + y1) / 2) * d.offsetHeight - prb.clientHeight * cap;
+    paperAim(d, (x0 + x1) / 2, (y0 + y1) / 2, cap);
   } else { prb.scrollLeft = 0; prb.scrollTop = 0; }
   if (!was && pMoves()) {
     preader.animate([{ transform: paperFromChip(), opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 480, easing: P_EASE });
@@ -9677,13 +9750,16 @@ if (PAPER) {
   pchip.addEventListener("click", (e) => { e.stopPropagation(); paperOpen(null); });
   pveil.addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
   preader.querySelector(".prx").addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
-  prz.addEventListener("click", (e) => {
-    e.stopPropagation();
-    // the same point of the paper stays in the reader's middle
-    const w0 = pZoom ? P_READ : P_FIT, cx = (prb.scrollLeft + prb.clientWidth / 2) / prb.scrollWidth, cy = (prb.scrollTop + prb.clientHeight / 2) / prb.scrollHeight;
-    paperZoom(!pZoom);
-    if (w0) { prb.scrollLeft = cx * prb.scrollWidth - prb.clientWidth / 2; prb.scrollTop = cy * prb.scrollHeight - prb.clientHeight / 2; }
-  });
+  function zoomAtCenter(z) {
+    const view = prb.getBoundingClientRect(), cx = view.left + view.width / 2, cy = view.top + view.height / 2;
+    const d = pDivs.find(el => el.getBoundingClientRect().bottom >= cy) || pDivs.at(-1);
+    const box = d.getBoundingClientRect(), x = (cx - box.left) / box.width, y = (cy - box.top) / box.height;
+    paperZoom(z);
+    paperAim(d, x, y);
+  }
+  prz.addEventListener("click", () => zoomAtCenter(pZoom === 1 ? P_READ / P_FIT : 1));
+  pr3.addEventListener("click", () => zoomAtCenter(pZoom === 3 ? 1 : 3));
+  addEventListener("resize", () => { for (const d of pVisible) paperDraw(d); });
   // the reader keeps its own pointer, wheel and click: the page under it does not turn, and its scene is not dragged
   for (const el of [preader, pveil, pchip]) for (const t of ["pointerdown", "pointermove", "pointerup", "wheel", "click", "touchstart"]) el.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
   // Escape closes it; while it is open the keys are the reader's (they scroll it), not the deck's
@@ -13018,7 +13094,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-MoireLens","kit":"6.0.0-alpha.91","title":"MoiréLens: Bringing Schlieren Imaging into Real-World Environments Using Moiré Patterns","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MoireLens/","build":"20261201T121417","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-MoireLens","kit":"6.0.0-alpha.93","title":"MoiréLens: Bringing Schlieren Imaging into Real-World Environments Using Moiré Patterns","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MoireLens/","build":"20261201T212220","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
